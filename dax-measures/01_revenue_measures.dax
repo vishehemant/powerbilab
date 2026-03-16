@@ -1,0 +1,131 @@
+// =====================================================
+// REVENUE MEASURES
+// =====================================================
+
+// --- Core Revenue Metrics ---
+
+Total Revenue = 
+    SUM(Revenue[Revenue_Actual])
+
+Total Revenue Budget = 
+    SUM(Revenue[Revenue_Budget])
+
+Total Revenue Forecast = 
+    SUM(Revenue[Revenue_Forecast])
+
+Revenue Variance = 
+    [Total Revenue] - [Total Revenue Budget]
+
+Revenue Variance % = 
+    DIVIDE([Revenue Variance], [Total Revenue Budget], 0)
+
+Revenue vs Forecast = 
+    [Total Revenue] - [Total Revenue Forecast]
+
+Revenue vs Forecast % = 
+    DIVIDE([Revenue vs Forecast], [Total Revenue Forecast], 0)
+
+// --- Year-over-Year Analysis ---
+
+Revenue PY = 
+    CALCULATE(
+        [Total Revenue],
+        SAMEPERIODLASTYEAR('Date'[Date])
+    )
+
+Revenue YoY Growth = 
+    [Total Revenue] - [Revenue PY]
+
+Revenue YoY Growth % = 
+    DIVIDE([Revenue YoY Growth], [Revenue PY], 0)
+
+// --- Running Totals ---
+
+Revenue YTD = 
+    TOTALYTD([Total Revenue], 'Date'[Date])
+
+Revenue YTD PY = 
+    CALCULATE(
+        [Revenue YTD],
+        SAMEPERIODLASTYEAR('Date'[Date])
+    )
+
+Revenue YTD Growth % = 
+    DIVIDE([Revenue YTD] - [Revenue YTD PY], [Revenue YTD PY], 0)
+
+Revenue QTD = 
+    TOTALQTD([Total Revenue], 'Date'[Date])
+
+Revenue MTD = 
+    TOTALMTD([Total Revenue], 'Date'[Date])
+
+Revenue Running Total = 
+    CALCULATE(
+        [Total Revenue],
+        FILTER(
+            ALL('Date'),
+            'Date'[Date] <= MAX('Date'[Date])
+        )
+    )
+
+// --- Moving Averages ---
+
+Revenue 3M Moving Avg = 
+    AVERAGEX(
+        DATESINPERIOD('Date'[Date], MAX('Date'[Date]), -3, MONTH),
+        [Total Revenue]
+    )
+
+Revenue 12M Moving Avg = 
+    AVERAGEX(
+        DATESINPERIOD('Date'[Date], MAX('Date'[Date]), -12, MONTH),
+        [Total Revenue]
+    )
+
+// --- Transaction Metrics ---
+
+Total Transactions = 
+    SUM(Revenue[Transaction_Count])
+
+Avg Transaction Value = 
+    DIVIDE([Total Revenue], [Total Transactions], 0)
+
+Total New Customers = 
+    SUM(Revenue[New_Customers])
+
+Total Returning Customers = 
+    SUM(Revenue[Returning_Customers])
+
+Customer Retention Rate = 
+    DIVIDE(
+        [Total Returning Customers],
+        [Total Returning Customers] + [Total New Customers],
+        0
+    )
+
+// --- Revenue by Product Line Share ---
+
+Revenue Product Share % = 
+    DIVIDE(
+        [Total Revenue],
+        CALCULATE([Total Revenue], ALL(Revenue[Product_Line])),
+        0
+    )
+
+// --- Revenue by Region Share ---
+
+Revenue Region Share % = 
+    DIVIDE(
+        [Total Revenue],
+        CALCULATE([Total Revenue], ALL(Revenue[Region])),
+        0
+    )
+
+// --- Revenue per Customer ---
+
+Revenue Per Customer = 
+    DIVIDE(
+        [Total Revenue],
+        [Total New Customers] + [Total Returning Customers],
+        0
+    )

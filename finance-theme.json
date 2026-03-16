@@ -1,0 +1,83 @@
+{
+  "name": "Finance Dashboard",
+  "dataColors": [
+    "#1B2A4A",
+    "#17A2B8",
+    "#28A745",
+    "#FFC107",
+    "#FD7E14",
+    "#DC3545",
+    "#6F42C1",
+    "#20C997"
+  ],
+  "background": "#F8F9FA",
+  "foreground": "#2C3E50",
+  "tableAccent": "#1B2A4A",
+  "good": "#2ECC71",
+  "neutral": "#F39C12",
+  "bad": "#E74C3C",
+  "maximum": "#28A745",
+  "center": "#FFC107",
+  "minimum": "#DC3545",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B2A4A",
+      "fontSize": 14
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#2C3E50",
+      "fontSize": 12
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#2C3E50",
+      "fontSize": 10
+    },
+    "callout": {
+      "fontFace": "Segoe UI Light",
+      "color": "#1B2A4A",
+      "fontSize": 28
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "wordWrap": [
+          {
+            "show": true
+          }
+        ],
+        "background": [
+          {
+            "color": "#FFFFFF",
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": "#E9ECEF",
+            "radius": 5
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": "#F8F9FA",
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

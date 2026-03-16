@@ -1,0 +1,101 @@
+// =====================================================
+// PROFITABILITY MEASURES
+// =====================================================
+
+// --- Income Statement Metrics ---
+
+Total Net Revenue = 
+    SUM(ProfitAndLoss[Net_Revenue])
+
+Total Gross Profit = 
+    SUM(ProfitAndLoss[Gross_Profit])
+
+Total Operating Income = 
+    SUM(ProfitAndLoss[Operating_Income])
+
+Total Net Income = 
+    SUM(ProfitAndLoss[Net_Income])
+
+Total COGS = 
+    SUM(ProfitAndLoss[Cost_of_Goods_Sold])
+
+// --- Margin Calculations ---
+
+Gross Margin % = 
+    DIVIDE([Total Gross Profit], [Total Net Revenue], 0)
+
+Operating Margin % = 
+    DIVIDE([Total Operating Income], [Total Net Revenue], 0)
+
+Net Margin % = 
+    DIVIDE([Total Net Income], [Total Net Revenue], 0)
+
+EBITDA = 
+    [Total Operating Income] 
+    + SUM(ProfitAndLoss[OpEx_Research_Development]) * 0.15
+
+EBITDA Margin % = 
+    DIVIDE([EBITDA], [Total Net Revenue], 0)
+
+// --- Year-over-Year Profitability ---
+
+Net Income PY = 
+    CALCULATE(
+        [Total Net Income],
+        SAMEPERIODLASTYEAR('Date'[Date])
+    )
+
+Net Income YoY Growth % = 
+    DIVIDE([Total Net Income] - [Net Income PY], ABS([Net Income PY]), 0)
+
+Gross Profit PY = 
+    CALCULATE(
+        [Total Gross Profit],
+        SAMEPERIODLASTYEAR('Date'[Date])
+    )
+
+// --- YTD Profitability ---
+
+Net Income YTD = 
+    TOTALYTD([Total Net Income], 'Date'[Date])
+
+Gross Profit YTD = 
+    TOTALYTD([Total Gross Profit], 'Date'[Date])
+
+Operating Income YTD = 
+    TOTALYTD([Total Operating Income], 'Date'[Date])
+
+// --- Efficiency Ratios ---
+
+Revenue to Expense Ratio = 
+    DIVIDE([Total Revenue], [Total Expenses], 0)
+
+Operating Expense Ratio = 
+    DIVIDE(
+        SUM(ProfitAndLoss[Total_Operating_Expenses]),
+        [Total Net Revenue],
+        0
+    )
+
+// --- Profitability by Product ---
+
+Product Profit Contribution % = 
+    DIVIDE(
+        [Total Net Income],
+        CALCULATE([Total Net Income], ALL(ProfitAndLoss[Product_Line])),
+        0
+    )
+
+// --- Earnings Per Share (from KPI) ---
+
+Latest EPS = 
+    CALCULATE(
+        MAX(KPI_Metrics[Earnings_Per_Share]),
+        LASTDATE('Date'[Date])
+    )
+
+Latest PE Ratio = 
+    CALCULATE(
+        MAX(KPI_Metrics[Price_To_Earnings_Ratio]),
+        LASTDATE('Date'[Date])
+    )

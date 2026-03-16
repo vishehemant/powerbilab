@@ -1,0 +1,96 @@
+// =====================================================
+// EXPENSE MEASURES
+// =====================================================
+
+// --- Core Expense Metrics ---
+
+Total Expenses = 
+    SUM(Expenses[Expense_Actual])
+
+Total Expense Budget = 
+    SUM(Expenses[Expense_Budget])
+
+Expense Variance = 
+    [Total Expenses] - [Total Expense Budget]
+
+Expense Variance % = 
+    DIVIDE([Expense Variance], [Total Expense Budget], 0)
+
+// Favorable = under budget (negative variance)
+Expense Variance Favorable = 
+    IF([Expense Variance] < 0, "Favorable", "Unfavorable")
+
+// --- Year-over-Year ---
+
+Expenses PY = 
+    CALCULATE(
+        [Total Expenses],
+        SAMEPERIODLASTYEAR('Date'[Date])
+    )
+
+Expense YoY Change % = 
+    DIVIDE([Total Expenses] - [Expenses PY], [Expenses PY], 0)
+
+// --- Running Totals ---
+
+Expenses YTD = 
+    TOTALYTD([Total Expenses], 'Date'[Date])
+
+Expenses QTD = 
+    TOTALQTD([Total Expenses], 'Date'[Date])
+
+// --- Category Analysis ---
+
+Expense Category Share % = 
+    DIVIDE(
+        [Total Expenses],
+        CALCULATE([Total Expenses], ALL(Expenses[Expense_Category])),
+        0
+    )
+
+Expense Department Share % = 
+    DIVIDE(
+        [Total Expenses],
+        CALCULATE([Total Expenses], ALL(Expenses[Department])),
+        0
+    )
+
+// --- Capital vs Operating Expenses ---
+
+Capital Expenses = 
+    CALCULATE(
+        [Total Expenses],
+        Expenses[Is_Capital_Expense] = TRUE
+    )
+
+Operating Expenses Only = 
+    CALCULATE(
+        [Total Expenses],
+        Expenses[Is_Capital_Expense] = FALSE
+    )
+
+CapEx Ratio = 
+    DIVIDE([Capital Expenses], [Total Expenses], 0)
+
+// --- Budget Utilization ---
+
+Budget Utilization % = 
+    DIVIDE([Total Expenses], [Total Expense Budget], 0)
+
+Remaining Budget = 
+    [Total Expense Budget] - [Total Expenses]
+
+// --- Cost Efficiency ---
+
+Cost Per Employee = 
+    DIVIDE(
+        [Total Expenses],
+        SUM(KPI_Metrics[Employee_Count]),
+        0
+    )
+
+Expense 3M Moving Avg = 
+    AVERAGEX(
+        DATESINPERIOD('Date'[Date], MAX('Date'[Date]), -3, MONTH),
+        [Total Expenses]
+    )

@@ -1,0 +1,109 @@
+// =====================================================
+// KPI & FINANCIAL HEALTH MEASURES
+// =====================================================
+
+// --- Banking-Specific KPIs ---
+
+Net Interest Margin = 
+    AVERAGE(KPI_Metrics[Net_Interest_Margin_Pct])
+
+Cost to Income Ratio = 
+    AVERAGE(KPI_Metrics[Cost_To_Income_Ratio_Pct])
+
+Loan to Deposit Ratio = 
+    AVERAGE(KPI_Metrics[Loan_To_Deposit_Ratio_Pct])
+
+NPL Ratio = 
+    AVERAGE(KPI_Metrics[Non_Performing_Loan_Ratio_Pct])
+
+Capital Adequacy Ratio = 
+    AVERAGE(KPI_Metrics[Capital_Adequacy_Ratio_Pct])
+
+Tier 1 Capital Ratio = 
+    AVERAGE(KPI_Metrics[Tier_1_Capital_Ratio_Pct])
+
+// --- Customer Metrics ---
+
+Customer Acquisition Cost = 
+    AVERAGE(KPI_Metrics[Customer_Acquisition_Cost])
+
+Customer Lifetime Value = 
+    AVERAGE(KPI_Metrics[Customer_Lifetime_Value])
+
+CLV to CAC Ratio = 
+    DIVIDE([Customer Lifetime Value], [Customer Acquisition Cost], 0)
+
+Customer Satisfaction = 
+    AVERAGE(KPI_Metrics[Customer_Satisfaction_Score])
+
+Digital Adoption Rate = 
+    AVERAGE(KPI_Metrics[Digital_Adoption_Rate_Pct])
+
+// --- Employee Metrics ---
+
+Total Employees = 
+    MAX(KPI_Metrics[Employee_Count])
+
+Revenue Per Employee = 
+    AVERAGE(KPI_Metrics[Revenue_Per_Employee])
+
+// --- Performance Indicators ---
+
+ROE = 
+    AVERAGE(KPI_Metrics[Return_On_Equity_Pct])
+
+ROA = 
+    AVERAGE(KPI_Metrics[Return_On_Assets_Pct])
+
+EPS = 
+    AVERAGE(KPI_Metrics[Earnings_Per_Share])
+
+PE Ratio = 
+    AVERAGE(KPI_Metrics[Price_To_Earnings_Ratio])
+
+// --- KPI Status Indicators (for conditional formatting) ---
+
+ROE Status = 
+    SWITCH(
+        TRUE(),
+        [ROE] >= 18, "Excellent",
+        [ROE] >= 14, "Good",
+        [ROE] >= 10, "Fair",
+        "Needs Improvement"
+    )
+
+Cost Income Status = 
+    SWITCH(
+        TRUE(),
+        [Cost to Income Ratio] <= 50, "Excellent",
+        [Cost to Income Ratio] <= 60, "Good",
+        [Cost to Income Ratio] <= 70, "Fair",
+        "Needs Improvement"
+    )
+
+NPL Status = 
+    SWITCH(
+        TRUE(),
+        [NPL Ratio] <= 1, "Excellent",
+        [NPL Ratio] <= 2, "Good",
+        [NPL Ratio] <= 3, "Fair",
+        "Needs Improvement"
+    )
+
+Capital Adequacy Status = 
+    SWITCH(
+        TRUE(),
+        [Capital Adequacy Ratio] >= 16, "Excellent",
+        [Capital Adequacy Ratio] >= 14, "Good",
+        [Capital Adequacy Ratio] >= 12, "Fair",
+        "Below Requirement"
+    )
+
+// --- KPI Targets ---
+
+ROE Target = 15
+Cost Income Target = 55
+NPL Target = 2
+CAR Target = 14
+Customer Satisfaction Target = 8.5
+Digital Adoption Target = 80

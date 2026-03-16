@@ -1,0 +1,91 @@
+// =====================================================
+// CASH FLOW MEASURES
+// =====================================================
+
+// --- Core Cash Flow Metrics ---
+
+Operating Cash Flow = 
+    SUM(CashFlow[Operating_Cash_Flow])
+
+Investing Cash Flow = 
+    SUM(CashFlow[Investing_Cash_Flow])
+
+Financing Cash Flow = 
+    SUM(CashFlow[Financing_Cash_Flow])
+
+Free Cash Flow = 
+    SUM(CashFlow[Free_Cash_Flow])
+
+Net Change in Cash = 
+    SUM(CashFlow[Net_Change_In_Cash])
+
+// --- CapEx Metrics ---
+
+Total CapEx = 
+    ABS(SUM(CashFlow[Capital_Expenditures]))
+
+CapEx to Revenue % = 
+    DIVIDE([Total CapEx], [Total Revenue], 0)
+
+CapEx to Operating CF % = 
+    DIVIDE([Total CapEx], [Operating Cash Flow], 0)
+
+// --- Cash Flow Ratios ---
+
+Operating CF Margin = 
+    DIVIDE([Operating Cash Flow], [Total Revenue], 0)
+
+FCF Margin = 
+    DIVIDE([Free Cash Flow], [Total Revenue], 0)
+
+Cash Flow Coverage Ratio = 
+    DIVIDE([Operating Cash Flow], [Total Debt], 0)
+
+// --- Dividend Metrics ---
+
+Total Dividends Paid = 
+    ABS(SUM(CashFlow[Dividends_Paid]))
+
+Dividend Payout Ratio = 
+    DIVIDE([Total Dividends Paid], SUM(CashFlow[Net_Income]), 0)
+
+// --- Share Buyback ---
+
+Total Buybacks = 
+    ABS(SUM(CashFlow[Share_Buybacks]))
+
+Total Shareholder Return = 
+    [Total Dividends Paid] + [Total Buybacks]
+
+// --- Cash Flow Quality ---
+
+Cash Flow to Net Income = 
+    DIVIDE([Operating Cash Flow], SUM(CashFlow[Net_Income]), 0)
+
+// --- Year-over-Year ---
+
+Operating CF PY = 
+    CALCULATE(
+        [Operating Cash Flow],
+        SAMEPERIODLASTYEAR('Date'[Date])
+    )
+
+Operating CF YoY Growth % = 
+    DIVIDE(
+        [Operating Cash Flow] - [Operating CF PY],
+        ABS([Operating CF PY]),
+        0
+    )
+
+FCF PY = 
+    CALCULATE(
+        [Free Cash Flow],
+        SAMEPERIODLASTYEAR('Date'[Date])
+    )
+
+FCF YoY Growth % = 
+    DIVIDE(
+        [Free Cash Flow] - [FCF PY],
+        ABS([FCF PY]),
+        0
+    )

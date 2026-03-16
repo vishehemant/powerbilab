@@ -1,0 +1,100 @@
+// =====================================================
+// BUDGET VS ACTUAL VARIANCE MEASURES
+// =====================================================
+
+// --- Core Budget Metrics ---
+
+Budget Amount = 
+    SUM(BudgetVsActual[Budget_Amount])
+
+Actual Amount = 
+    SUM(BudgetVsActual[Actual_Amount])
+
+Forecast Amount = 
+    SUM(BudgetVsActual[Forecast_Amount])
+
+// --- Variance Analysis ---
+
+Budget Variance = 
+    [Actual Amount] - [Budget Amount]
+
+Budget Variance % = 
+    DIVIDE([Budget Variance], [Budget Amount], 0)
+
+Forecast Variance = 
+    [Actual Amount] - [Forecast Amount]
+
+Forecast Variance % = 
+    DIVIDE([Forecast Variance], [Forecast Amount], 0)
+
+Absolute Variance = 
+    ABS([Budget Variance])
+
+// --- Favorable / Unfavorable ---
+
+Favorable Count = 
+    CALCULATE(
+        COUNTROWS(BudgetVsActual),
+        BudgetVsActual[Favorable] = TRUE
+    )
+
+Unfavorable Count = 
+    CALCULATE(
+        COUNTROWS(BudgetVsActual),
+        BudgetVsActual[Favorable] = FALSE
+    )
+
+Favorable % = 
+    DIVIDE(
+        [Favorable Count],
+        [Favorable Count] + [Unfavorable Count],
+        0
+    )
+
+// --- Budget Utilization ---
+
+Budget Utilization Rate = 
+    DIVIDE([Actual Amount], [Budget Amount], 0)
+
+Budget Remaining = 
+    [Budget Amount] - [Actual Amount]
+
+Budget Remaining % = 
+    DIVIDE([Budget Remaining], [Budget Amount], 0)
+
+// --- Variance by Department ---
+
+Dept Variance Contribution = 
+    DIVIDE(
+        [Budget Variance],
+        CALCULATE([Budget Variance], ALL(BudgetVsActual[Department])),
+        0
+    )
+
+// --- Budget Accuracy ---
+
+Budget Accuracy = 
+    1 - ABS(DIVIDE([Budget Variance], [Budget Amount], 0))
+
+Forecast Accuracy = 
+    1 - ABS(DIVIDE([Forecast Variance], [Forecast Amount], 0))
+
+// --- Variance Status ---
+
+Variance Status = 
+    SWITCH(
+        TRUE(),
+        [Budget Variance %] <= -0.10, "Significantly Under",
+        [Budget Variance %] <= -0.05, "Under Budget",
+        [Budget Variance %] <= 0.05, "On Track",
+        [Budget Variance %] <= 0.10, "Over Budget",
+        "Significantly Over"
+    )
+
+Variance Color = 
+    SWITCH(
+        TRUE(),
+        ABS([Budget Variance %]) <= 0.05, "#2ECC71",
+        ABS([Budget Variance %]) <= 0.10, "#F39C12",
+        "#E74C3C"
+    )

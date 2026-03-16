@@ -1,0 +1,99 @@
+// =====================================================
+// BALANCE SHEET MEASURES
+// =====================================================
+
+// --- Asset Metrics ---
+
+Total Assets = 
+    SUM(BalanceSheet[Total_Assets])
+
+Total Current Assets = 
+    SUM(BalanceSheet[Total_Current_Assets])
+
+Total Non Current Assets = 
+    SUM(BalanceSheet[Total_Non_Current_Assets])
+
+Cash Position = 
+    SUM(BalanceSheet[Cash_And_Equivalents])
+
+// --- Liability Metrics ---
+
+Total Liabilities = 
+    SUM(BalanceSheet[Total_Liabilities])
+
+Total Current Liabilities = 
+    SUM(BalanceSheet[Total_Current_Liabilities])
+
+Total Debt = 
+    SUM(BalanceSheet[Short_Term_Debt]) + SUM(BalanceSheet[Long_Term_Debt])
+
+// --- Equity Metrics ---
+
+Total Equity = 
+    SUM(BalanceSheet[Total_Shareholders_Equity])
+
+// --- Liquidity Ratios ---
+
+Current Ratio = 
+    DIVIDE([Total Current Assets], [Total Current Liabilities], 0)
+
+Quick Ratio = 
+    DIVIDE(
+        SUM(BalanceSheet[Cash_And_Equivalents]) 
+        + SUM(BalanceSheet[Short_Term_Investments]) 
+        + SUM(BalanceSheet[Accounts_Receivable]),
+        [Total Current Liabilities],
+        0
+    )
+
+Cash Ratio = 
+    DIVIDE(
+        SUM(BalanceSheet[Cash_And_Equivalents]),
+        [Total Current Liabilities],
+        0
+    )
+
+// --- Leverage Ratios ---
+
+Debt to Equity Ratio = 
+    DIVIDE([Total Liabilities], [Total Equity], 0)
+
+Debt to Assets Ratio = 
+    DIVIDE([Total Liabilities], [Total Assets], 0)
+
+Equity Multiplier = 
+    DIVIDE([Total Assets], [Total Equity], 0)
+
+// --- Efficiency Ratios ---
+
+Asset Turnover = 
+    DIVIDE([Total Net Revenue], [Total Assets], 0)
+
+Days Sales Outstanding = 
+    DIVIDE(
+        SUM(BalanceSheet[Accounts_Receivable]) * 365,
+        [Total Net Revenue],
+        0
+    )
+
+Working Capital = 
+    [Total Current Assets] - [Total Current Liabilities]
+
+// --- Return Ratios ---
+
+Return on Assets = 
+    DIVIDE([Total Net Income], [Total Assets], 0)
+
+Return on Equity = 
+    DIVIDE([Total Net Income], [Total Equity], 0)
+
+// --- Balance Sheet Composition ---
+
+Current Assets % = 
+    DIVIDE([Total Current Assets], [Total Assets], 0)
+
+Fixed Assets % = 
+    DIVIDE([Total Non Current Assets], [Total Assets], 0)
+
+Current Liabilities % = 
+    DIVIDE([Total Current Liabilities], [Total Liabilities], 0)
