@@ -1,0 +1,10 @@
+Fact Name,Source Table,Source Column,Data Type,Default Aggregation,PBI Table,PBI Column,Status,Notes
+Revenue,fact_sales,revenue,NUMERIC(12;2),SUM,Sales,revenue,Mapped,
+COGS,fact_sales,cogs,NUMERIC(12;2),SUM,Sales,cogs,Mapped,Cost of Goods Sold
+Quantity,fact_sales,quantity,INTEGER,SUM,Sales,quantity,Mapped,
+Unit Price,fact_sales,unit_price,NUMERIC(10;2),AVG,Sales,unit_price,Mapped,
+Discount Amount,fact_sales,discount_amount,NUMERIC(10;2),SUM,Sales,discount_amount,Mapped,
+Tax Amount,fact_sales,tax_amount,NUMERIC(10;2),SUM,Sales,tax_amount,Mapped,
+Quantity On Hand,fact_inventory,quantity_on_hand,INTEGER,SUM,Inventory,quantity_on_hand,Mapped,
+Quantity On Order,fact_inventory,quantity_on_order,INTEGER,SUM,Inventory,quantity_on_order,Mapped,
+Days of Supply,fact_inventory,days_of_supply,NUMERIC(5;1),AVG,Inventory,days_of_supply,Mapped,

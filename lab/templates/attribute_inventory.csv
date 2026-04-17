@@ -1,0 +1,21 @@
+Attribute Name,Attribute Form,Lookup Table,Column Expression,Parent Attribute,Child Attribute,PBI Table,PBI Column,Status,Notes
+Year,ID,dim_date,year,,,Date,Year,Mapped,
+Year,Desc,dim_date,year,,,Date,Year,Mapped,Same as ID for Year
+Quarter,ID,dim_date,quarter_number,,Year,Date,Quarter Number,Mapped,
+Quarter,Desc,dim_date,quarter_name,,Year,Date,Quarter,Mapped,
+Month,ID,dim_date,month_number,,Quarter,Date,Month Number,Mapped,
+Month,Desc,dim_date,month_name,,Quarter,Date,Month,Mapped,Sort by Month Number
+Day,ID,dim_date,date_key,,Month,Date,Date,Mapped,
+Day of Week,Desc,dim_date,day_of_week,,Day,Date,Day of Week,Mapped,
+Region,ID,dim_store,region,,,Store,Region,Mapped,
+State,ID,dim_store,state,,Region,Store,State,Mapped,
+City,ID,dim_store,city,,State,Store,City,Mapped,
+Store,ID,dim_store,store_id,,City,Store,Store ID,Mapped,
+Store,Desc,dim_store,store_name,,City,Store,Store Name,Mapped,
+Category,ID,dim_product,category,,,Product,Category,Mapped,
+Subcategory,ID,dim_product,subcategory,,Category,Product,Subcategory,Mapped,
+Product,ID,dim_product,product_id,,Subcategory,Product,Product ID,Mapped,
+Product,Desc,dim_product,product_name,,Subcategory,Product,Product Name,Mapped,
+Customer Segment,ID,dim_customer,segment,,,Customer,Segment,Mapped,
+Customer,ID,dim_customer,customer_id,,Customer Segment,Customer,Customer ID,Mapped,
+Customer,Desc,dim_customer,"first_name || ' ' || last_name",,Customer Segment,Customer,Customer Name,Mapped,Concatenated in Power Query
